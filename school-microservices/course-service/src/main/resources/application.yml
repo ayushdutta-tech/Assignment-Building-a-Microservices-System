@@ -1,0 +1,21 @@
+
+server:
+  port: 8082
+spring:
+  application:
+    name: course-service
+  datasource:
+    url: ${COURSE_DB_URL:jdbc:postgresql://localhost:5432/school?currentSchema=course}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: ${DB_SCHEMA:course}
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false

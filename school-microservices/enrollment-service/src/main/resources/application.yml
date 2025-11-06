@@ -1,0 +1,27 @@
+
+server:
+  port: 8083
+spring:
+  application:
+    name: enrollment-service
+  datasource:
+    url: ${ENROLLMENT_DB_URL:jdbc:postgresql://localhost:5432/school?currentSchema=enrollment}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: ${DB_SCHEMA:enrollment}
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+services:
+  student:
+    base-url: ${STUDENT_SERVICE_URL:http://localhost:8081}
+  course:
+    base-url: ${COURSE_SERVICE_URL:http://localhost:8082}
